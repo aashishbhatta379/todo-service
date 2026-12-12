@@ -1,0 +1,53 @@
+@base = http://localhost:3000/api/tasks
+### Create
+# @name create
+POST {{base}}
+Content-Type: application/json
+
+{"title":"Review lecture notes","description":"Prepare for class","dueDate":"2026-12-20"}
+
+### List
+GET {{base}}
+
+### Find
+GET {{base}}/{{create.response.body.$._id}}
+
+### Update (exercise: expected 200)
+PATCH {{base}}/{{create.response.body.$._id}}
+Content-Type: application/json
+
+{"isCompleted":true}
+
+### Completed
+GET {{base}}?completed=true
+
+### Incomplete
+GET {{base}}?completed=false
+
+### Delete (exercise: expected 204)
+DELETE {{base}}/{{create.response.body.$._id}}
+
+### Deleted (expected 404 after delete implemented)
+GET {{base}}/{{create.response.body.$._id}}
+
+### Missing title
+POST {{base}}
+Content-Type: application/json
+
+{"description":"Missing title"}
+
+### Invalid completion
+POST {{base}}
+Content-Type: application/json
+
+{"title":"Test","isCompleted":"yes"}
+
+### Invalid ID
+GET {{base}}/invalid
+
+### Malformed JSON
+POST {{base}}
+Content-Type: application/json
+
+{"title":
+

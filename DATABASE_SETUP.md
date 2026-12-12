@@ -1,0 +1,2 @@
+# Database setup
+Create or use a MongoDB Atlas cluster. Create a database user with access to todo_service and allow your current IP under Network Access. Copy the driver connection string, replace credentials (URL-encode special characters), and specify todo_service as the database. Copy .env.example to .env and insert the URI. Never commit .env. Run npm install and npm run dev. Create a task and inspect the tasks collection in Atlas. Restart the server and retrieve the same task to verify persistence.
